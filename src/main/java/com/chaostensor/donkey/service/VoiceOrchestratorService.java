@@ -102,6 +102,7 @@ public class VoiceOrchestratorService {
     private byte[] generateTtsRaw(String text) {
         try {
             var pb = new ProcessBuilder(
+                    // TODO: same question here is there a native piper?
                     appConfig.getPythonScripts() + "/tts_piper.py",
                     text,
                     appConfig.getPiperBin(),
