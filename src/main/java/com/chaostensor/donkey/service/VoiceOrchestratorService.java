@@ -2,8 +2,13 @@ package com.chaostensor.donkey.service;
 
 
 import jakarta.annotation.PostConstruct;
+import jakarta.annotation.PreDestroy;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
+
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.util.Map;
 
 @Service
 public class VoiceOrchestratorService {
@@ -81,6 +86,10 @@ public class VoiceOrchestratorService {
     private String callLlm(String prompt) {
         // Ollama REST call (simple)
         var req = Map.of("model", appConfig.getOllamaModel(), "prompt", prompt, "stream", false);
+        // TODO it assumes i'm running the llm here . Perhaps ollama runs here by default
+        // but , there's a spring ajva librray for ollama.
+        // SO maybe, we can run ollama locally, and simplyh
+        // point it at the llm model you want to run.
         var resp = rest.postForObject("http://localhost:11434/api/generate", req, Map.class);
         return (String) resp.get("response");
     }

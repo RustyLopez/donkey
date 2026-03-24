@@ -1,5 +1,12 @@
 package com.chaostensor.donkey.service;
 
+import org.springframework.stereotype.Service;
+
+import javax.sound.sampled.AudioFormat;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.SourceDataLine;
+import java.util.function.IntConsumer;
+
 @Service
 public class AudioPlaybackService {
     private SourceDataLine line;
