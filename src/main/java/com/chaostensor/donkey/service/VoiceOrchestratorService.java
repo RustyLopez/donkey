@@ -1,12 +1,19 @@
 package com.chaostensor.donkey.service;
 
 
+import jakarta.annotation.PostConstruct;
+import org.springframework.stereotype.Service;
+import org.springframework.web.reactive.function.client.WebClient;
+
 @Service
 public class VoiceOrchestratorService {
 
+    /**
+     * TODO is there a java native silero_vad ?
+     */
     private final Process vadProcess;
     private final AudioPlaybackService player;
-    private final RestTemplate rest = new RestTemplate();
+    private final WebClient rest = new WebClient();
     private volatile State state = State.IDLE;
     private byte[] currentTtsAudio;   // for resume
     private int playbackOffset = 0;
