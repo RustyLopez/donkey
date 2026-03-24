@@ -93,6 +93,8 @@ public class VoiceOrchestratorService {
         // NOTE that we may need to assert that our jmx settings allow
         // for enough ram to run the model, or at least close or
         // have you ack that the model will be heavily paging to the disk.
+        // probalby want a hard limit for now. Just use nodels youc an fit in memory,
+        // and in this case heap.
         var resp = rest.postForObject("http://localhost:11434/api/generate", req, Map.class);
         return (String) resp.get("response");
     }
