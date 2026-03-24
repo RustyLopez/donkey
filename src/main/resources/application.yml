@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: donkey
+    
+app:
+  python-scripts: ./python-scripts
+  piper-model: /path/to/en-us-ryan-medium.onnx
+  piper-bin: piper
+  ollama-model: llama3
+
